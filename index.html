@@ -56,7 +56,7 @@ button:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
 .bubble .q{font-size:clamp(19px,3.4vw,24px);font-weight:800}
 
 /* answer grid */
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .book{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:10px 8px 12px;display:grid;justify-items:center;gap:4px;box-shadow:0 6px 0 var(--ink);transition:transform .12s, box-shadow .12s;text-align:center;min-width:0}
 .book svg{width:78px;height:78px}
 .book b{font-family:var(--display);font-size:17px;line-height:1.1}
@@ -133,7 +133,9 @@ const BOOKS=[
  {id:"gv",title:"Garlic and the Vampire",author:"Bree Paulsen"},
  {id:"if",title:"Inspector Flytrap",author:"Tom Angleberger & Cece Bell"},
  {id:"lm",title:"Lunch Money",author:"Andrew Clements"},
- {id:"sl",title:"Sea Legs",author:"Jules Bakes & Niki Smith"}
+ {id:"sl",title:"Sea Legs",author:"Jules Bakes & Niki Smith"},
+ {id:"cf",title:"Charlie and the Chocolate Factory",author:"Roald Dahl"},
+ {id:"rf",title:"The Rhino in Right Field",author:"Stacy DeKeyser"}
 ];
 const Q=[
 /*CW*/
@@ -310,6 +312,78 @@ const Q=[
 ["lm","does a committee approve a plan for a two-month trial?","The School Committee says yes to Greg's idea."],
 ["lm","does a new school store get sections for crafts, used CDs, and collectibles?","Students can sell their own things."],
 ["lm","do other schools in town copy a new idea?","Other schools copy the student store."],
+/*CF*/
+["cf","do four grandparents share one big bed?","Charlie's four grandparents stay in one bed in the Buckets' tiny house."],
+["cf","does a boy get only one candy bar a year, on his birthday?","Charlie Bucket gets one bar each birthday."],
+["cf","does a boy make one candy bar last for more than a month?","Charlie takes tiny nibbles to make his birthday bar last."],
+["cf","does a family eat cabbage soup for supper almost every night?","The Buckets are very poor."],
+["cf","does a father lose his job putting caps on toothpaste tubes?","Mr. Bucket's toothpaste factory closes."],
+["cf","is a grandfather ninety-six and a half years old?","Grandpa Joe is the oldest of Charlie's grandparents."],
+["cf","does a prince ask for a palace made of candy, and it melts in the sun?","Prince Pondicherry's palace melts."],
+["cf","do spies steal secret recipes, so the owner sends all his workers home?","Mr. Wonka closes his factory because of the spies."],
+["cf","are five special tickets hidden inside candy wrappers?","Five Golden Tickets let five children visit the factory."],
+["cf","does a very greedy boy who eats all day find the first prize?","Augustus Gloop finds the first Golden Ticket."],
+["cf","does a rich father make his workers unwrap thousands of candy bars for his daughter?","Veruca Salt's father has his peanut-shelling workers hunt for a ticket."],
+["cf","does a girl chew the same piece of gum for three months?","Violet Beauregarde is a champion gum chewer."],
+["cf","does a boy wear toy pistols and watch television all day long?","Mike Teavee loves TV."],
+["cf","does a grandfather give his grandson a secret coin he has been saving?","Grandpa Joe gives Charlie money from his secret hoard."],
+["cf","does a boy find money lying in the snow?","Charlie finds money in the snowy gutter and buys candy."],
+["cf","does a grandfather get out of bed for the first time in twenty years?","Grandpa Joe dances around the room when Charlie wins."],
+["cf","do the gates open at ten o'clock on the first of February?","That is the day the ticket winners go in."],
+["cf","are tiny workers from a faraway land paid in cacao beans?","The Oompa-Loompas came from Loompaland."],
+["cf","do tiny workers sing a song every time a child gets in trouble?","The Oompa-Loompas sing about each naughty child."],
+["cf","does a greedy boy fall into a river and get sucked up a pipe?","Augustus Gloop drinks from the chocolate river."],
+["cf","do visitors ride down a river in a boat made of pink candy?","The boat is a giant boiled sweet."],
+["cf","is there a gum that tastes like tomato soup, roast beef, and blueberry pie?","It is a three-course dinner in a stick of gum."],
+["cf","does a girl swell up and turn purple like a giant berry?","Violet Beauregarde turns into a blueberry."],
+["cf","do trained squirrels decide that a girl is a bad nut?","Veruca Salt goes down the garbage chute."],
+["cf","does a boy get sent by television and come out tiny?","Mike Teavee shrinks inside the TV."],
+["cf","is a shrunken boy stretched in a machine until he is very tall and thin?","Mike Teavee goes into the taffy-pulling machine."],
+["cf","is there a candy that never gets smaller no matter how long you suck it?","Everlasting Gobstoppers last forever."],
+["cf","are there square candies that look round?","The square sweets have little faces that look round at you."],
+["cf","is there a fizzy drink that makes you float up into the air?","Fizzy Lifting Drinks lift you off the ground."],
+["cf","can you lick the wallpaper?","The factory has lickable wallpaper with fruit flavors."],
+["cf","does an elevator go sideways and burst right through the roof?","The Great Glass Elevator flies out of the factory."],
+["cf","is a boy the last child left at the end of a tour?","Charlie wins the whole factory."],
+["cf","does an old man choose a child to take over his business one day?","Mr. Wonka wants an honest child to run his factory."],
+["cf","does a whole family, bed and all, fly away to a new home?","The Buckets move into the factory in the Great Glass Elevator."],
+["cf","did a grandfather once work for the owner of a famous candy maker?","Grandpa Joe used to work for Mr. Wonka."],
+/*RF*/
+["rf","do kids play ball games inside a city zoo?","Nick and his friends play in the zoo in 1948 Milwaukee."],
+["rf","is anything hit over one fence an automatic out?","A ball that lands in Tank the rhino's pen is out."],
+["rf","does a sign say an animal weighs 2,580 pounds and has a 17-inch horn?","That is the sign on Tank's pen."],
+["rf","does a boy climb into an animal's pen to get a ball back on a dare?","Nick grabs the ball from the hay and escapes just in time."],
+["rf","does a ball land in a pile of hay?","Pete hits it into Tank's pen."],
+["rf","does a boy joke that the mud on a ball is not really mud?","Nick gets the ball back from Tank's pen."],
+["rf","does a boy freeze up every time a high fly ball comes his way?","Nick is scared after his close call with Tank."],
+["rf","does a father run a shoe repair and hat shop?","Pop runs the Elegant Shoe Repair and Hat Shop."],
+["rf","does a boy have to work in his father's shop every Saturday until five o'clock?","Nick wants to be playing ball instead."],
+["rf","does a boy write names and dates on shoe boxes with a laundry marker?","Nick labels boxes like \"J. Watson, 5/8/48.\""],
+["rf","does a customer buy brown waxed shoelaces for five cents?","A customer comes in to Pop's shop on a Saturday."],
+["rf","does a father say his son's handwriting looks American?","Pop is proud of Nick's writing."],
+["rf","does a boy go to Greek school after his regular school?","Nick's family is Greek."],
+["rf","does a mother pick dandelion greens for supper and embarrass her son?","Nick's Ma calls them radikia."],
+["rf","is a story set in the spring of 1948?","Nick lives in Milwaukee in 1948."],
+["rf","is a buffalo pen along the first-base line?","The boys' ball field is in the zoo."],
+["rf","is a kids' ball game called Scramble?","Nick and his friends play Scramble in the zoo."],
+["rf","does a whistle from a brewery mean it is five o'clock?","Nick hears it on the way home."],
+["rf","does a new girl have a great throwing arm?","Penny Lonergan surprises everyone, and Ace says, \"Did you see the arm on that girl?\""],
+["rf","does a girl's big sister play for the Kenosha Comets?","Penny's sister Josie plays in a women's pro league."],
+["rf","does a new team owner announce a contest to be bat boy for a day?","Joe Daggett starts the Mudpuppy for a Day contest."],
+["rf","is a minor-league team called the Mudpuppies?","Nick dreams of being their bat boy."],
+["rf","does a contest ask for an essay of 100 words or less?","Nick writes why he should be Mudpuppy for a Day."],
+["rf","does a boy sign his father's name on a form without asking?","Nick forges Pop's signature on the contest entry."],
+["rf","does a boy's best friend tell his secret?","Ace tells about Nick's forged signature."],
+["rf","is a girl not allowed to enter a contest just because she is a girl?","Penny is left out of the Mudpuppy for a Day contest."],
+["rf","does a team owner call a boy's father to ask for the day off?","Mr. Daggett phones Pop about the contest."],
+["rf","does an uncle who loves frozen custard have a secret plan?","Uncle Spiro is Nick's uncle."],
+["rf","does an uncle explain why a father is so strict and old-fashioned?","Uncle Spiro tells Nick about Pop."],
+["rf","does a team owner give a boy a ball?","Joe Daggett gives Nick a baseball."],
+["rf","does a big animal show up by surprise at a game?","Tank appears on Opening Day, and Nick saves the day."],
+["rf","is a billboard for King's Motors behind the outfield fence?","The billboard says \"genuine Packard parts.\""],
+["rf","does a boy's next-door neighbor and best friend play shortstop?","Ace is Nick's best friend."],
+["rf","does a school bully call a boy only by his last name?","Pete Costas calls Nick \"Spirakis.\""],
+["rf","did the author base the main character on her own father?","Stacy DeKeyser's father grew up near the zoo and worked in his father's hat shop."],
 ];
 
 // ---------- art ----------
@@ -318,7 +392,9 @@ cw:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="36" ry="32" fill="#f
 gv:`<svg viewBox="0 0 100 100"><path d="M50 10 C47 22 44 26 40 30 C22 36 16 52 20 68 C25 86 40 92 50 92 C60 92 75 86 80 68 C84 52 78 36 60 30 C56 26 53 22 50 10Z" fill="#fbf6ea" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M50 32 C42 50 42 76 50 91 M50 32 C58 50 58 76 50 91" fill="none" stroke="#d9cdb0" stroke-width="2.5"/><path d="M50 10 C48 4 52 2 54 0" stroke="#43c59e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="38" cy="60" r="4" fill="#2b2350"/><circle cx="62" cy="60" r="4" fill="#2b2350"/><circle cx="39.4" cy="58.6" r="1.3" fill="#fff"/><circle cx="63.4" cy="58.6" r="1.3" fill="#fff"/><path d="M44 70 Q50 75 56 70" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="68" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/><ellipse cx="70" cy="68" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/></svg>`,
 if:`<svg viewBox="0 0 100 100"><path d="M28 70 H72 L66 96 H34Z" fill="#e8835b" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="64" width="52" height="10" rx="3" fill="#f39c75" stroke="#2b2350" stroke-width="3"/><path d="M50 64 V50" stroke="#2f9e5b" stroke-width="5"/><path d="M50 50 C24 52 14 34 20 18 C34 18 48 30 50 50Z" fill="#6fd17c" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M50 50 C76 52 86 34 80 18 C66 18 52 30 50 50Z" fill="#6fd17c" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M20 18 l4 -6 l4 5 l4 -6 l4 6 l4 -5 l3 6 M80 18 l-4 -6 l-4 5 l-4 -6 l-4 6 l-4 -5 l-3 6" stroke="#2b2350" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M28 30 C36 28 44 36 48 46 M72 30 C64 28 56 36 52 46" fill="#ff7a8a" opacity=".55"/><circle cx="36" cy="34" r="6" fill="#fff" stroke="#2b2350" stroke-width="2.5"/><circle cx="64" cy="34" r="6" fill="#fff" stroke="#2b2350" stroke-width="2.5"/><circle cx="37" cy="35" r="2.6" fill="#2b2350"/><circle cx="63" cy="35" r="2.6" fill="#2b2350"/><path d="M28 24 h16 M56 24 h16" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/></svg>`,
 lm:`<svg viewBox="0 0 100 100"><rect x="14" y="20" width="44" height="58" rx="4" fill="#7b61ff" stroke="#2b2350" stroke-width="3" transform="rotate(-8 36 49)"/><rect x="20" y="28" width="32" height="18" rx="3" fill="#fff" stroke="#2b2350" stroke-width="2" transform="rotate(-8 36 37)"/><text x="22" y="66" font-family="Baloo 2, sans-serif" font-weight="800" font-size="11" fill="#fff" transform="rotate(-8 36 62)">COMIX</text><circle cx="64" cy="62" r="26" fill="#ffc93c" stroke="#2b2350" stroke-width="3"/><circle cx="64" cy="62" r="20" fill="none" stroke="#e0a514" stroke-width="2.5"/><circle cx="56" cy="57" r="3.5" fill="#2b2350"/><circle cx="72" cy="57" r="3.5" fill="#2b2350"/><path d="M56 68 Q64 76 72 68" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/><text x="57" y="86" font-family="Baloo 2, sans-serif" font-weight="800" font-size="9" fill="#2b2350">25¢</text></svg>`,
-sl:`<svg viewBox="0 0 100 100"><path d="M52 10 V70" stroke="#2b2350" stroke-width="3"/><path d="M52 12 L52 62 L20 62Z" fill="#ff5d5d" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M56 22 L56 62 L80 62Z" fill="#ff8a7a" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M14 68 H88 L78 82 H24Z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="75" r="2.5" fill="#2b2350"/><circle cx="62" cy="75" r="2.5" fill="#2b2350"/><path d="M46 77 Q51 80 56 77" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 88 Q14 82 24 88 T44 88 T64 88 T84 88 T104 88" fill="none" stroke="#3aa0e8" stroke-width="4" stroke-linecap="round"/><path d="M0 96 Q10 90 20 96 T40 96 T60 96 T80 96 T100 96" fill="none" stroke="#7cc6f5" stroke-width="4" stroke-linecap="round"/><path d="M52 10 l8 3 l-8 3" fill="#ffc93c" stroke="#2b2350" stroke-width="2"/></svg>`
+sl:`<svg viewBox="0 0 100 100"><path d="M52 10 V70" stroke="#2b2350" stroke-width="3"/><path d="M52 12 L52 62 L20 62Z" fill="#ff5d5d" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M56 22 L56 62 L80 62Z" fill="#ff8a7a" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M14 68 H88 L78 82 H24Z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="75" r="2.5" fill="#2b2350"/><circle cx="62" cy="75" r="2.5" fill="#2b2350"/><path d="M46 77 Q51 80 56 77" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 88 Q14 82 24 88 T44 88 T64 88 T84 88 T104 88" fill="none" stroke="#3aa0e8" stroke-width="4" stroke-linecap="round"/><path d="M0 96 Q10 90 20 96 T40 96 T60 96 T80 96 T100 96" fill="none" stroke="#7cc6f5" stroke-width="4" stroke-linecap="round"/><path d="M52 10 l8 3 l-8 3" fill="#ffc93c" stroke="#2b2350" stroke-width="2"/></svg>`,
+rf:`<svg viewBox="0 0 100 100"><path d="M24 34 L18 20 L32 28Z M76 34 L82 20 L68 28Z" fill="#b9c3cf" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="58" rx="34" ry="30" fill="#c9d2dc" stroke="#2b2350" stroke-width="3"/><path d="M40 66 C40 52 46 44 50 34 C54 44 60 52 60 66Z" fill="#fffaf0" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M47 52 C47 46 49 42 50 39 C51 42 53 46 53 52Z" fill="#fffaf0" stroke="#2b2350" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="76" rx="18" ry="9" fill="#b0bbc8" stroke="#2b2350" stroke-width="3"/><ellipse cx="44" cy="76" rx="2.4" ry="3.2" fill="#2b2350"/><ellipse cx="56" cy="76" rx="2.4" ry="3.2" fill="#2b2350"/><circle cx="34" cy="56" r="4" fill="#2b2350"/><circle cx="66" cy="56" r="4" fill="#2b2350"/><circle cx="35.4" cy="54.6" r="1.3" fill="#fff"/><circle cx="67.4" cy="54.6" r="1.3" fill="#fff"/><ellipse cx="25" cy="66" rx="4.5" ry="2.8" fill="#ff7aa8" opacity=".6"/><ellipse cx="75" cy="66" rx="4.5" ry="2.8" fill="#ff7aa8" opacity=".6"/><path d="M22 36 C26 14 74 14 78 36Z" fill="#ff5d5d" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><path d="M66 34 Q88 32 94 40 Q80 42 64 38Z" fill="#e04848" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="16" r="3" fill="#2b2350"/><circle cx="14" cy="84" r="9" fill="#fff" stroke="#2b2350" stroke-width="2.5"/><path d="M8 79 q6 5 0 10 M20 79 q-6 5 0 10" stroke="#ff5d5d" stroke-width="1.8" fill="none"/></svg>`,
+cf:`<svg viewBox="0 0 100 100"><rect x="38" y="6" width="30" height="40" rx="3" fill="#ffd34d" stroke="#2b2350" stroke-width="3" transform="rotate(14 53 26)"/><path d="M46 16 h14 M46 22 h14 M46 28 h9" stroke="#c99200" stroke-width="2.5" stroke-linecap="round" transform="rotate(14 53 26)"/><path d="M60 8 l2 4 l4 1 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 l4 -1Z" fill="#fff" stroke="#2b2350" stroke-width="1.2" transform="rotate(14 53 26)"/><rect x="18" y="30" width="56" height="64" rx="5" fill="#8a4b2a" stroke="#2b2350" stroke-width="3"/><path d="M18 52 h56 M18 72 h56 M37 30 v64 M56 30 v64" stroke="#6b3519" stroke-width="2.5"/><rect x="18" y="64" width="56" height="30" rx="2" fill="#7b61ff" stroke="#2b2350" stroke-width="3"/><path d="M18 64 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l5 -4" fill="none" stroke="#2b2350" stroke-width="2.5" stroke-linejoin="round"/><circle cx="36" cy="44" r="3.8" fill="#2b2350"/><circle cx="56" cy="44" r="3.8" fill="#2b2350"/><circle cx="37.3" cy="42.7" r="1.2" fill="#fff"/><circle cx="57.3" cy="42.7" r="1.2" fill="#fff"/><path d="M40 52 Q46 58 52 52" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="51" rx="4" ry="2.5" fill="#ff7aa8" opacity=".6"/><ellipse cx="64" cy="51" rx="4" ry="2.5" fill="#ff7aa8" opacity=".6"/><path d="M30 82 h32" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M82 20 l2 5 l5 1 l-4 3 l1 5 l-4 -3 l-4 3 l1 -5 l-4 -3 l5 -1Z" fill="#ffc93c" stroke="#2b2350" stroke-width="1.5"/></svg>`
 };
 function worm(mood){
   const mouth={happy:'<path d="M50 62 Q60 74 70 62" stroke="#2b2350" stroke-width="3.5" fill="#ff7a8a" stroke-linecap="round"/>',
